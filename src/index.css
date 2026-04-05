@@ -57,6 +57,44 @@
 @layer base {
   body {
     @apply bg-background text-on-background font-body antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  :root.dark {
+    --color-surface-container-lowest: #0b0e14;
+    --color-background: #0f172a;
+    --color-on-background: #f8fafc;
+    --color-surface: #0f172a;
+    --color-on-surface: #f8fafc;
+    --color-surface-variant: #1e293b;
+    --color-on-surface-variant: #cbd5e1;
+    --color-primary-container: #1e3a8a;
+    --color-on-primary-container: #dbeafe;
+    --color-surface-container-low: #1e293b;
+    --color-surface-container: #334155;
+    --color-surface-container-high: #475569;
+    --color-surface-container-highest: #64748b;
+    --color-surface-bright: #1e293b;
+    --color-surface-dim: #0b0e14;
+    --color-outline: #94a3b8;
+    --color-outline-variant: #475569;
+    --color-primary: #3b82f6;
+    --color-on-primary: #ffffff;
+    --color-secondary: #94a3b8;
+    --color-on-secondary: #0f172a;
+    --color-secondary-container: #1e293b;
+    --color-on-secondary-container: #e2e8f0;
+    --color-tertiary: #f59e0b;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #78350f;
+    --color-on-tertiary-container: #fde68a;
+    --color-error: #ef4444;
+    --color-on-error: #ffffff;
+    --color-error-container: #7f1d1d;
+    --color-on-error-container: #fca5a5;
+    --color-inverse-surface: #f8fafc;
+    --color-inverse-on-surface: #0f172a;
+    --color-inverse-primary: #1d4ed8;
   }
 }
 

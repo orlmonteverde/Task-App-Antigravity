@@ -1,7 +1,11 @@
 import React from 'react';
-import { Search, Bell, Settings } from 'lucide-react';
+import { Search, Bell, Settings, Sun, Moon } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useTheme } from './ThemeProvider';
 
 export default function TopNav() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <header className="flex justify-between items-center px-8 w-full sticky top-0 z-40 bg-background dark:bg-slate-950 h-16 transition-all">
       <div className="flex items-center gap-6 flex-1">
@@ -16,6 +20,28 @@ export default function TopNav() {
         </div>
       </div>
       <div className="flex items-center gap-4">
+        <button 
+          onClick={toggleTheme}
+          className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors"
+          title="Toggle theme"
+        >
+          <motion.div
+            initial={false}
+            animate={theme === 'dark' ? { rotate: 90, scale: 0, opacity: 0 } : { rotate: 0, scale: 1, opacity: 1 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="absolute"
+          >
+            <Sun className="text-on-surface-variant" size={20} />
+          </motion.div>
+          <motion.div
+            initial={false}
+            animate={theme === 'dark' ? { rotate: 0, scale: 1, opacity: 1 } : { rotate: -90, scale: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="absolute"
+          >
+            <Moon className="text-on-surface-variant" size={20} />
+          </motion.div>
+        </button>
         <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors">
           <Bell className="text-on-surface-variant" size={20} />
         </button>
